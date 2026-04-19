@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mehedi — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Cinzel', 'serif'],
+            body: ['Jost', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Jost', sans-serif; background: #fafaf9; color: #44403c; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #fafaf9; }
+    ::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
+
+    .font-heading { font-family: 'Cinzel', serif; }
+    .font-body { font-family: 'Jost', sans-serif; }
+
+    .glass-nav {
+      background: rgba(250,250,249,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+    .glass-panel {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+    }
+    .glass-panel-dark {
+      background: rgba(41,37,36,0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .bg-grain {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      opacity: 0.35; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    .reveal-up {
+      opacity: 0; transform: translateY(60px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.active { opacity: 1; transform: translateY(0); }
+
+    .reveal-fade {
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .reveal-fade.active { opacity: 1; }
+
+    .reveal-left {
+      opacity: 0; transform: translateX(-60px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+
+    .reveal-right {
+      opacity: 0; transform: translateX(60px);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+    .reveal-scale {
+      opacity: 0; transform: scale(0.9);
+      transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+    .stagger-parent .stagger-child {
+      opacity: 0; transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stagger-parent.active .stagger-child { opacity: 1; transform: translateY(0); }
+    .stagger-child:nth-child(1) { transition-delay: 0.1s; }
+    .stagger-child:nth-child(2) { transition-delay: 0.2s; }
+    .stagger-child:nth-child(3) { transition-delay: 0.3s; }
+    .stagger-child:nth-child(4) { transition-delay: 0.4s; }
+
+    .draw-line {
+      height: 0; transition: height 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    .draw-line.active { height: 100%; }
+
+    .hero-img {
+      filter: grayscale(100%);
+      transition: filter 1.5s ease;
+    }
+    .hero-img:hover { filter: grayscale(0%); }
+
+    .gallery-img {
+      filter: grayscale(100%);
+      transition: all 1s ease;
+    }
+    .gallery-img:hover {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: #292524;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .orange-acc { color: #c2410c; }
+
+    .logo-section img {
+      transition: transform 0.7s ease;
+    }
+    .logo-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .photo-card {
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .blob-1 {
+      position: absolute; width: 600px; height: 600px;
+      background: rgba(194,65,12,0.04);
+      border-radius: 50%; filter: blur(100px);
+      top: -200px; right: -200px;
+      animation: blobFloat 20s ease-in-out infinite;
+    }
+    .blob-2 {
+      position: absolute; width: 500px; height: 500px;
+      background: rgba(41,37,36,0.03);
+      border-radius: 50%; filter: blur(120px);
+      bottom: -150px; left: -150px;
+      animation: blobFloat 25s ease-in-out infinite reverse;
+    }
+
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .quote-mark {
+      font-size: 8rem; line-height: 1; color: rgba(194,65,12,0.08);
+      font-family: 'Cinzel', serif;
+    }
+
+    .info-item {
+      border-left: 2px solid rgba(194,65,12,0.2);
+      padding-left: 1.25rem;
+      transition: border-color 0.5s ease;
+    }
+    .info-item:hover {
+      border-left-color: #c2410c;
+    }
+
+    .btn-primary {
+      background: #292524; color: #fff;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 15px -3px rgba(168,162,158,0.2);
+    }
+    .btn-primary:hover {
+      background: #44403c;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 20px -3px rgba(168,162,158,0.3);
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #e7e5e4, transparent);
+    }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="font-body font-light relative overflow-x-hidden">
+
+  <!-- Grain Overlay -->
+  <div class="bg-grain"></div>
+
+  <!-- Navigation -->
+  <nav class="glass-nav fixed top-0 left-0 w-full h-20 z-50 flex items-center justify-between px-6 md:px-12">
+    <a href="#" class="font-heading text-stone-800 text-sm tracking-[0.2em]">MEHEDI</a>
+    <div class="hidden md:flex items-center gap-10">
+      <a href="#about" class="nav-link text-[11px] font-medium tracking-[0.2em] uppercase text-stone-500 hover:text-stone-800 transition-colors">About</a>
+      <a href="#gallery" class="nav-link text-[11px] font-medium tracking-[0.2em] uppercase text-stone-500 hover:text-stone-800 transition-colors">Gallery</a>
+      <a href="#brand" class="nav-link text-[11px] font-medium tracking-[0.2em] uppercase text-stone-500 hover:text-stone-800 transition-colors">Brand</a>
+      <a href="#contact" class="nav-link text-[11px] font-medium tracking-[0.2em] uppercase text-stone-500 hover:text-stone-800 transition-colors">Contact</a>
+    </div>
+    <button id="menuBtn" class="md:hidden text-stone-700">
+      <iconify-icon icon="mdi:menu" width="24"></iconify-icon>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 w-full h-full z-[60] bg-stone-50/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8">
+    <button id="closeMenu" class="absolute top-6 right-6 text-stone-700">
+      <iconify-icon icon="mdi:close" width="28"></iconify-icon>
+    </button>
+    <a href="#about" class="mobile-link font-heading text-2xl text-stone-700 tracking-[0.15em]">About</a>
+    <a href="#gallery" class="mobile-link font-heading text-2xl text-stone-700 tracking-[0.15em]">Gallery</a>
+    <a href="#brand" class="mobile-link font-heading text-2xl text-stone-700 tracking-[0.15em]">Brand</a>
+    <a href="#contact" class="mobile-link font-heading text-2xl text-stone-700 tracking-[0.15em]">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center relative px-6 pt-20">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div class="max-w-7xl w-full mx-auto grid md:grid-cols-2 gap-16 items-center relative z-10">
+      <!-- Left: Text -->
+      <div class="order-2 md:order-1">
+        <div class="reveal-up">
+          <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-6">Portfolio — 2025</p>
+        </div>
+        <div class="reveal-up" style="transition-delay: 0.15s;">
+          <h1 class="font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-stone-800 leading-[0.9] tracking-tight mb-4">
+            Mehedi
+          </h1>
+        </div>
+        <div class="reveal-up" style="transition-delay: 0.3s;">
+          <p class="font-heading text-lg sm:text-xl text-stone-400 italic tracking-wide mb-8">
+            Student · Creator · Dreamer
+          </p>
+        </div>
+        <div class="reveal-up" style="transition-delay: 0.45s;">
+          <div class="w-16 h-px bg-orange-700 mb-8"></div>
+        </div>
+        <div class="reveal-up" style="transition-delay: 0.55s;">
+          <p class="text-stone-500 text-base leading-relaxed max-w-md mb-10">
+            A student at Dinajpur High School with a passion for design, photography, and creative expression. Standing tall — in every sense of the word.
+          </p>
+        </div>
+        <div class="reveal-up" style="transition-delay: 0.65s;">
+          <a href="#about" class="btn-primary inline-block px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase rounded-sm">
+            Explore
+          </a>
+        </div>
+      </div>
+      <!-- Right: Image -->
+      <div class="order-1 md:order-2 reveal-scale flex justify-center md:justify-end" style="transition-delay: 0.3s;">
+        <div class="relative">
+          <div class="absolute -top-6 -left-6 w-32 h-32 border border-stone-200/60 rounded-sm"></div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 border border-orange-200/40 rounded-sm"></div>
+          <div class="photo-card w-72 sm:w-80 md:w-96 aspect-[3/4] overflow-hidden">
+            <img
+              src="https://z-cdn-media.chatglm.cn/files/013a1758-0ea2-4d6f-bc9a-66e97f01da63.png?auth_key=1876443536-5a57bdccd9f74aac9c298f2026962246-0-019e3342fcd97b012a47c46c12d056fe"
+              alt="Mehedi"
+              class="hero-img w-full h-full object-cover"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 reveal-fade" style="transition-delay: 1.5s;">
+      <div class="flex flex-col items-center gap-3">
+        <span class="text-[9px] tracking-[0.3em] uppercase text-stone-400">Scroll</span>
+        <div class="w-px h-10 bg-gradient-to-b from-stone-300 to-transparent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 px-6 relative">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-20 reveal-up">
+        <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-4">Get to know</p>
+        <h2 class="font-heading text-3xl md:text-4xl text-stone-800 tracking-[0.1em]">About Me</h2>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-16 items-start">
+        <!-- Left: Details -->
+        <div class="md:col-span-2 reveal-left">
+          <div class="space-y-8">
+            <div class="info-item">
+              <p class="text-[10px] font-medium tracking-[0.3em] uppercase text-stone-400 mb-2">Name</p>
+              <p class="text-stone-700 font-normal">Mehedi</p>
+            </div>
+            <div class="info-item">
+              <p class="text-[10px] font-medium tracking-[0.3em] uppercase text-stone-400 mb-2">School</p>
+              <p class="text-stone-700 font-normal">Dinajpur High School</p>
+            </div>
+            <div class="info-item">
+              <p class="text-[10px] font-medium tracking-[0.3em] uppercase text-stone-400 mb-2">Location</p>
+              <p class="text-stone-700 font-normal">Dinajpur, Bangladesh</p>
+            </div>
+            <div class="info-item">
+              <p class="text-[10px] font-medium tracking-[0.3em] uppercase text-stone-400 mb-2">Focus</p>
+              <p class="text-stone-700 font-normal">Design & Photography</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Story -->
+        <div class="md:col-span-3 reveal-right" style="transition-delay: 0.2s;">
+          <div class="relative">
+            <span class="quote-mark absolute -top-10 -left-4 select-none">"</span>
+            <p class="text-stone-600 text-lg leading-relaxed mb-8 relative z-10">
+              I'm a student at Dinajpur High School, driven by curiosity and a love for visual storytelling. Whether it's through the lens of a camera, the layout of a design, or the words I write — I believe in the power of presenting things beautifully.
+            </p>
+            <p class="text-stone-500 leading-relaxed mb-8 relative z-10">
+              People often notice me for my height, but I'd rather be known for the height of my ambitions. I find inspiration in the quiet moments of everyday life — the way light falls through trees, the patterns in nature, the stories hidden in ordinary places.
+            </p>
+            <p class="text-stone-500 leading-relaxed relative z-10">
+              This portfolio is a window into how I see the world. Every image, every design choice is intentional. I'm still learning, still growing — and that's exactly the point.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-8 stagger-parent reveal-up" style="transition-delay: 0.4s;">
+        <div class="stagger-child text-center">
+          <p class="font-heading text-3xl md:text-4xl text-stone-800 mb-2">01</p>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">Brand</p>
+        </div>
+        <div class="stagger-child text-center">
+          <p class="font-heading text-3xl md:text-4xl text-stone-800 mb-2">03</p>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">Photo Series</p>
+        </div>
+        <div class="stagger-child text-center">
+          <p class="font-heading text-3xl md:text-4xl orange-acc mb-2">∞</p>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">Ambition</p>
+        </div>
+        <div class="stagger-child text-center">
+          <p class="font-heading text-3xl md:text-4xl text-stone-800 mb-2">24</p>
+          <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">Age Soon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-xs mx-auto"></div>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-32 px-6 relative">
+    <div class="max-w-7xl mx-auto">
+      <!-- Section Header -->
+      <div class="text-center mb-20 reveal-up">
+        <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-4">Through my lens</p>
+        <h2 class="font-heading text-3xl md:text-4xl text-stone-800 tracking-[0.1em]">Gallery</h2>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Image 1 -->
+        <div class="reveal-up" style="transition-delay: 0.1s;">
+          <div class="photo-card aspect-[3/4] relative group cursor-pointer">
+            <img
+              src="https://z-cdn-media.chatglm.cn/files/027c9371-ead3-42dc-baf0-67ba082d617e.png?auth_key=1876443536-c8c56a05bbbd4f86abde484b65941f85-0-583ff6b25d00ff45235ee0d6c130a050"
+              alt="Cinematic Portrait"
+              class="gallery-img w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end p-8">
+              <div>
+                <p class="text-white font-heading text-sm tracking-[0.15em]">Quiet Moments</p>
+                <p class="text-stone-300 text-xs mt-1">Dinajpur Countryside</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between px-1">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">001</p>
+            <p class="text-[10px] tracking-[0.2em] uppercase text-stone-300">Portrait</p>
+          </div>
+        </div>
+
+        <!-- Image 2 - Taller -->
+        <div class="reveal-up md:mt-12" style="transition-delay: 0.25s;">
+          <div class="photo-card aspect-[3/4] relative group cursor-pointer">
+            <img
+              src="https://z-cdn-media.chatglm.cn/files/67bb8858-9a83-4bf6-ae68-e6f9a884371c.png?auth_key=1876443536-0500e2e6eae84204bc3dbb921bd6c235-0-dd063a6e3dc762c2c12ba4ddfc77036b"
+              alt="Looking Beyond"
+              class="gallery-img w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end p-8">
+              <div>
+                <p class="text-white font-heading text-sm tracking-[0.15em]">Looking Beyond</p>
+                <p class="text-stone-300 text-xs mt-1">Fields of Green</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between px-1">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">002</p>
+            <p class="text-[10px] tracking-[0.2em] uppercase text-stone-300">Landscape</p>
+          </div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="reveal-up" style="transition-delay: 0.4s;">
+          <div class="photo-card aspect-[3/4] relative group cursor-pointer">
+            <img
+              src="https://z-cdn-media.chatglm.cn/files/013a1758-0ea2-4d6f-bc9a-66e97f01da63.png?auth_key=1876443536-5a57bdccd9f74aac9c298f2026962246-0-019e3342fcd97b012a47c46c12d056fe"
+              alt="The Path"
+              class="gallery-img w-full h-full object-cover"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end p-8">
+              <div>
+                <p class="text-white font-heading text-sm tracking-[0.15em]">The Path</p>
+                <p class="text-stone-300 text-xs mt-1">Winding Roads</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center justify-between px-1">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-stone-400">003</p>
+            <p class="text-[10px] tracking-[0.2em] uppercase text-stone-300">Cinematic</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-xs mx-auto"></div>
+
+  <!-- Brand Section -->
+  <section id="brand" class="py-32 px-6 relative">
+    <div class="blob-1" style="top: auto; bottom: -200px; right: auto; left: 50%; transform: translateX(-50%);"></div>
+    <div class="max-w-5xl mx-auto relative z-10">
+      <!-- Section Header -->
+      <div class="text-center mb-20 reveal-up">
+        <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-4">Creative identity</p>
+        <h2 class="font-heading text-3xl md:text-4xl text-stone-800 tracking-[0.1em]">Brand Work</h2>
+      </div>
+
+      <!-- Brand Showcase -->
+      <div class="logo-section reveal-scale">
+        <div class="glass-panel rounded-sm p-12 md:p-20 flex flex-col items-center justify-center">
+          <img
+            src="https://z-cdn-media.chatglm.cn/files/a14be12f-cfc9-42b8-94ee-e945fe692aab.jpg?auth_key=1876443536-0be8dd1f27c04132aa255e5183be2d14-0-415549b7ebfa61e7f7c67f8463b160a8"
+            alt="MASUD RANA - DESIGNRANA Logo"
+            class="w-64 md:w-80 object-contain mb-10"
+          >
+          <div class="w-12 h-px bg-stone-300 mb-8"></div>
+          <p class="text-stone-500 text-center max-w-lg leading-relaxed">
+            A brand identity project combining minimalist design with bold typographic choices. The interplay of deep blue and vibrant orange creates a visual language that is both professional and energetic.
+          </p>
+          <div class="flex items-center gap-6 mt-10">
+            <span class="text-[10px] tracking-[0.3em] uppercase text-stone-400 px-4 py-2 border border-stone-200 rounded-sm">Branding</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-stone-400 px-4 py-2 border border-stone-200 rounded-sm">Logo Design</span>
+            <span class="text-[10px] tracking-[0.3em] uppercase text-stone-400 px-4 py-2 border border-stone-200 rounded-sm hidden sm:block">Identity</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-xs mx-auto"></div>
+
+  <!-- Philosophy Section -->
+  <section class="py-32 px-6 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto relative z-10">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <!-- Left: Image -->
+        <div class="reveal-left">
+          <div class="photo-card aspect-[4/5]">
+            <img
+              src="https://z-cdn-media.chatglm.cn/files/67bb8858-9a83-4bf6-ae68-e6f9a884371c.png?auth_key=1876443536-0500e2e6eae84204bc3dbb921bd6c235-0-dd063a6e3dc762c2c12ba4ddfc77036b"
+              alt="Philosophy"
+              class="gallery-img w-full h-full object-cover"
+            >
+          </div>
+        </div>
+        <!-- Right: Text -->
+        <div class="reveal-right" style="transition-delay: 0.2s;">
+          <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-6">My philosophy</p>
+          <h2 class="font-heading text-2xl md:text-3xl text-stone-800 tracking-[0.05em] leading-snug mb-8">
+            See the world<br>
+            <span class="orange-acc">differently</span>
+          </h2>
+          <p class="text-stone-500 leading-relaxed mb-6">
+            Every photograph is a decision — where to stand, when to press the shutter, what to include and what to leave out. I believe the best images come from patience and presence.
+          </p>
+          <p class="text-stone-500 leading-relaxed mb-10">
+            Standing tall gives me a different perspective, literally. But true perspective comes from within — from being open, observant, and willing to see beauty in places others might overlook.
+          </p>
+          <div class="flex items-center gap-4">
+            <iconify-icon icon="mdi:camera-outline" width="20" class="text-stone-400"></iconify-icon>
+            <iconify-icon icon="mdi:palette-outline" width="20" class="text-stone-400"></iconify-icon>
+            <iconify-icon icon="mdi:lightbulb-outline" width="20" class="text-stone-400"></iconify-icon>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider max-w-xs mx-auto"></div>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-32 px-6 relative">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="reveal-up">
+        <p class="text-[10px] font-medium tracking-[0.4em] uppercase text-stone-400 mb-4">Get in touch</p>
+        <h2 class="font-heading text-3xl md:text-5xl text-stone-800 tracking-[0.1em] mb-6">Let's Connect</h2>
+        <p class="text-stone-500 max-w-md mx-auto leading-relaxed mb-14">
+          Interested in collaborating or just want to say hello? I'd love to hear from you.
+        </p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="glass-panel rounded-sm p-10 md:p-14 max-w-lg mx-auto reveal-up" style="transition-delay: 0.2s;">
+        <form id="contactForm" class="space-y-6">
+          <div class="text-left">
+            <label class="text-[10px] tracking-[0.3em] uppercase text-stone-400 block mb-2">Name</label>
+            <input
+              type="text"
+              placeholder="Your name"
+              class="w-full bg-transparent border-b border-stone-200 focus:border-stone-500 outline-none py-3 text-stone-700 font-light placeholder:text-stone-300 transition-colors"
+            >
+          </div>
+          <div class="text-left">
+            <label class="text-[10px] tracking-[0.3em] uppercase text-stone-400 block mb-2">Email</label>
+            <input
+              type="email"
+              placeholder="your@email.com"
+              class="w-full bg-transparent border-b border-stone-200 focus:border-stone-500 outline-none py-3 text-stone-700 font-light placeholder:text-stone-300 transition-colors"
+            >
+          </div>
+          <div class="text-left">
+            <label class="text-[10px] tracking-[0.3em] uppercase text-stone-400 block mb-2">Message</label>
+            <textarea
+              rows="3"
+              placeholder="Say something nice..."
+              class="w-full bg-transparent border-b border-stone-200 focus:border-stone-500 outline-none py-3 text-stone-700 font-light placeholder:text-stone-300 transition-colors resize-none"
+            ></textarea>
+          </div>
+          <div class="pt-4">
+            <button type="submit" class="btn-primary px-10 py-4 text-xs font-bold tracking-[0.2em] uppercase rounded-sm w-full">
+              Send Message
+            </button>
+          </div>
+        </form>
+        <!-- Success Message (hidden by default) -->
+        <div id="successMsg" class="hidden flex flex-col items-center py-8">
+          <iconify-icon icon="mdi:check-circle-outline" width="48" class="text-orange-700 mb-4"></iconify-icon>
+          <p class="font-heading text-stone-800 tracking-wide">Message Sent!</p>
+          <p class="text-stone-400 text-sm mt-2">Thank you for reaching out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-16 px-6 border-t border-stone-200/60">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex flex-col items-center md:items-start gap-3">
+        <p class="font-heading text-stone-800 text-sm tracking-[0.2em]">MEHEDI</p>
+        <p class="text-stone-400 text-xs">Dinajpur High School, Dinajpur</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#" class="text-stone-400 hover:text-stone-700 transition-colors">
+          <iconify-icon icon="mdi:instagram" width="20"></iconify-icon>
+        </a>
+        <a href="#" class="text-stone-400 hover:text-stone-700 transition-colors">
+          <iconify-icon icon="mdi:facebook" width="20"></iconify-icon>
+        </a>
+        <a href="#" class="text-stone-400 hover:text-stone-700 transition-colors">
+          <iconify-icon icon="mdi:twitter" width="20"></iconify-icon>
+        </a>
+        <a href="#" class="text-stone-400 hover:text-stone-700 transition-colors">
+          <iconify-icon icon="mdi:email-outline" width="20"></iconify-icon>
+        </a>
+      </div>
+      <p class="text-stone-300 text-[10px] tracking-[0.2em] uppercase">
+        © 2025 Mehedi. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 glass-panel rounded-full flex items-center justify-center opacity-0 pointer-events-none transition-all duration-500 hover:bg-stone-800 hover:text-white text-stone-500 z-50" style="box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);">
+    <iconify-icon icon="mdi:chevron-up" width="22"></iconify-icon>
+  </button>
+
+  <script>
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, {
+      threshold: 0.15,
+      rootMargin: '0px 0px -80px 0px'
+    });
+
+    document.querySelectorAll('.reveal-up, .reveal-fade, .reveal-left, .reveal-right, .reveal-scale, .stagger-parent, .draw-line').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeMenu.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Contact Form
+    const contactForm = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      contactForm.style.display = 'none';
+      successMsg.classList.remove('hidden');
+      successMsg.classList.add('flex');
+    });
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) {
+        backToTop.style.opacity = '1';
+        backToTop.style.pointerEvents = 'auto';
+      } else {
+        backToTop.style.opacity = '0';
+        backToTop.style.pointerEvents = 'none';
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Parallax on hero blobs (subtle)
+    window.addEventListener('mousemove', (e) => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      document.querySelectorAll('.blob-1, .blob-2').forEach(blob => {
+        blob.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
